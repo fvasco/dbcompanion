@@ -23,13 +23,24 @@
         }
 
         header {
-            background-size: cover;
-            background-position: center;
             display: flex;
             flex-direction: column;
-            justify-content: center;
+            align-items: center;
             text-align: center;
             border-bottom: 4px solid var(--primary-gold);
+            overflow: hidden;
+        }
+
+        /* Correzione dell'immagine per evitare deformazioni */
+        header img {
+            width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        header .header-content {
+            padding: 20px;
         }
 
         h1 {
@@ -52,6 +63,7 @@
 
         @media (max-width: 800px) {
             .container { grid-template-columns: 1fr; }
+            h1 { font-size: 2rem; }
         }
 
         section {
@@ -70,8 +82,7 @@
 
         a {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-light);
+            color: var(--primary-gold);
         }
 
         ul {
@@ -117,14 +128,21 @@
             transform: scale(1.05);
             background: #d4b475;
         }
+
+        .contact-section {
+            grid-column: 1 / -1;
+            text-align: center;
+        }
     </style>
 </head>
 <body>
 
 <header>
-    <img src="index-header.jpg">
-    <h1>DB Companion</h1>
-    <p style="font-style: italic; color: #ccc;">Your digital journey into the Misty Vale begins here.</p>
+    <img src="index-header.jpg" alt="DB Companion Header">
+    <div class="header-content">
+        <h1>DB Companion</h1>
+        <p style="font-style: italic; color: #ccc;">Your digital journey into the Misty Vale begins here.</p>
+    </div>
 </header>
 
 <div class="container">
@@ -164,16 +182,16 @@
         <a href="https://play.google.com/store/apps/details?id=io.github.fvasco.dbcompanion" class="btn">Ladda ner till Android</a>
     </section>
 
-    <div>
-    Contact me:
-    <span id=mail></span>
-    &nbsp;
-    <a href="https://www.paypal.com/donate/?hosted_button_id=G9TYY7SSC3KPQ"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donate_LG.gif" style="vertical-align:top"></a>
-    <script>
-        const domain = "yahoo.it";
-        const user = "fsco_v-github";
-        document.getElementById("mail").innerHTML = `<a href="mailto:${user}@${domain}">${user}@${domain}</a>`;
-    </script>
+    <div class="contact-section">
+        Contact me:
+        <span id="mail"></span>
+        &nbsp;
+        <a href="https://www.paypal.com/donate/?hosted_button_id=G9TYY7SSC3KPQ"><img src="https://www.paypalobjects.com/en_GB/i/btn/btn_donate_LG.gif" style="vertical-align:top" alt="Donate"></a>
+        <script>
+            const domain = "yahoo.it";
+            const user = "fsco_v-github";
+            document.getElementById("mail").innerHTML = `<a href="mailto:${user}@${domain}">${user}@${domain}</a>`;
+        </script>
     </div>
 
     <div class="legal">
