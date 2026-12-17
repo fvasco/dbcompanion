@@ -1,434 +1,132 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="DB Companion is a free, offline digital character sheet for Dragonbane on Android. Manage characters, conditions, skills, inventory, spells, banes, and boons.">
-    <meta name="keywords" content="DB Companion, Dragonbane, Drakar och Demoner, Android, digital character sheet, tabletop RPG, character generator">
-    <meta name="author" content="fvasco">
-    <meta name="robots" content="index, follow, max-image-preview:large">
-    <meta name="theme-color" content="#1a1a1a">
-    <meta name="color-scheme" content="dark">
-    <meta name="application-name" content="DB Companion">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>DB Companion — Digital Character Sheet for Dragonbane</title>
+    <meta name="description" content="Create Dragonbane characters, track your sheet, roll dice, and manage initiative. Get DB Companion on Android or open the web app on iPhone, iPad, and desktop.">
+    <meta name="theme-color" content="#f7f1e4">
+    <link rel="canonical" href="https://fvasco.github.io/dbcompanion/">
+    <link rel="icon" href="assets/dbc.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="DB Companion">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:title" content="DB Companion - Dragonbane Android App">
-    <meta property="og:description" content="Your offline digital character sheet for Dragonbane. Create and track characters, equipment, spells, conditions, banes, and boons on Android.">
+    <meta property="og:title" content="DB Companion — Digital Character Sheet for Dragonbane">
+    <meta property="og:description" content="Your Dragonbane character sheet, dice, gear, and initiative in one place. Available on Android and the web.">
     <meta property="og:url" content="https://fvasco.github.io/dbcompanion/">
-    <meta property="og:image" content="https://fvasco.github.io/dbcompanion/index-header.jpg">
-    <meta property="og:image:alt" content="DB Companion, a digital character sheet for Dragonbane on Android">
-    <meta property="og:image:width" content="1584">
-    <meta property="og:image:height" content="672">
+    <meta property="og:image" content="https://fvasco.github.io/dbcompanion/assets/db-companion.png">
+    <meta property="og:image:width" content="1024">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="DB Companion">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="DB Companion - Dragonbane Android App">
-    <meta name="twitter:description" content="Create and manage Dragonbane characters offline on Android with DB Companion.">
-    <meta name="twitter:image" content="https://fvasco.github.io/dbcompanion/index-header.jpg">
-    <meta name="twitter:image:alt" content="DB Companion, a digital character sheet for Dragonbane on Android">
-    <link rel="canonical" href="https://fvasco.github.io/dbcompanion/">
-    <title>DB Companion - Dragonbane Android App</title>
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "SoftwareApplication",
-            "name": "DB Companion",
-            "description": "An offline digital character sheet for Dragonbane on Android.",
-            "applicationCategory": "GameApplication",
-            "operatingSystem": "Android",
-            "image": "https://fvasco.github.io/dbcompanion/index-header.jpg",
-            "url": "https://fvasco.github.io/dbcompanion/",
-            "downloadUrl": "https://play.google.com/store/apps/details?id=io.github.fvasco.dbcompanion",
-            "offers": {
-                "@type": "Offer",
-                "price": "0",
-                "priceCurrency": "USD"
-            }
-        }
-    </script>
-    <style>
-        :root {
-            --primary-gold: #c5a059;
-            --dark-bg: #1a1a1a;
-            --card-bg: #2a2a2a;
-            --text-light: #e0e0e0;
-            --accent: #8b0000;
-            --muted: #bcbcbc;
-        }
-
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--dark-bg);
-            color: var(--text-light);
-            line-height: 1.6;
-            margin: 0;
-            padding: 0;
-        }
-
-        .skip-link {
-            position: absolute;
-            top: 8px;
-            left: 8px;
-            z-index: 10;
-            padding: 10px 16px;
-            background: #fff;
-            color: #111;
-            transform: translateY(-150%);
-        }
-
-        .skip-link:focus {
-            transform: translateY(0);
-        }
-
-        header {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            text-align: center;
-            border-bottom: 4px solid var(--primary-gold);
-            overflow: hidden;
-        }
-
-        /* Correzione dell'immagine per evitare deformazioni */
-        header img {
-            width: 100%;
-            max-height: 400px;
-            object-fit: cover;
-            display: block;
-        }
-
-        header .header-content {
-            padding: 20px;
-        }
-
-        .supported-languages {
-            display: inline-flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 8px;
-            max-width: 920px;
-            margin: 10px 0 0;
-            padding: 8px 16px;
-            border: 1px solid rgba(197, 160, 89, 0.55);
-            border-radius: 12px;
-            background: rgba(0, 0, 0, 0.3);
-            color: var(--text-light);
-        }
-
-        .supported-languages span {
-            white-space: nowrap;
-            padding: 3px 8px;
-            border-radius: 999px;
-            background: rgba(255, 255, 255, 0.07);
-        }
-
-        h1 {
-            font-size: 3rem;
-            color: var(--primary-gold);
-            margin: 0;
-            text-transform: uppercase;
-            letter-spacing: 3px;
-            text-shadow: 2px 2px 4px #000;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: 20px auto;
-            padding: 20px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-
-        @media (max-width: 800px) {
-            .container { grid-template-columns: 1fr; }
-            h1 { font-size: 2rem; }
-        }
-
-        section {
-            background: var(--card-bg);
-            padding: 30px;
-            border-radius: 8px;
-            border-left: 5px solid var(--primary-gold);
-            box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-        }
-
-        h2 {
-            color: var(--primary-gold);
-            border-bottom: 1px solid var(--primary-gold);
-            padding-bottom: 10px;
-        }
-
-        a {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            color: var(--primary-gold);
-        }
-
-        ul {
-            list-style: none;
-            padding: 0;
-        }
-
-        ul li {
-            margin-bottom: 12px;
-            padding-left: 25px;
-            position: relative;
-        }
-
-        ul li::before {
-            content: '🛡️';
-            position: absolute;
-            left: 0;
-        }
-
-        .legal {
-            grid-column: 1 / -1;
-            font-size: 0.85rem;
-            margin-top: 40px;
-            padding: 20px;
-            background: #111;
-            border: 1px dashed #444;
-            color: #aaa;
-        }
-
-        .btn {
-            display: inline-block;
-            background: var(--primary-gold);
-            color: #000;
-            padding: 12px 25px;
-            text-decoration: none;
-            font-weight: bold;
-            border-radius: 5px;
-            margin-top: 20px;
-            transition: transform 0.2s;
-        }
-
-        .btn:hover {
-            transform: scale(1.05);
-            background: #d4b475;
-        }
-
-        .play-store-badge {
-            display: inline-block;
-            margin-top: 20px;
-            line-height: 0;
-            border-radius: 8px;
-        }
-
-        .play-store-badge img {
-            display: block;
-            width: 240px;
-            max-width: 100%;
-            height: auto;
-        }
-
-        .btn:focus-visible,
-        a:focus-visible {
-            outline: 3px solid #fff;
-            outline-offset: 4px;
-        }
-
-        .contact-section {
-            grid-column: 1 / -1;
-            border: 1px solid rgba(197, 160, 89, 0.65);
-            border-left: 5px solid var(--primary-gold);
-            background: linear-gradient(135deg, #322b1e, #262626 60%);
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
-        }
-
-        .contact-section > h2 {
-            text-align: center;
-            margin-top: 0;
-        }
-
-        .support-intro {
-            max-width: 720px;
-            margin: 0 auto 24px;
-            text-align: center;
-            color: var(--muted);
-        }
-
-        .support-actions {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-        }
-
-        .support-card {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: space-between;
-            padding: 24px;
-            text-align: center;
-            border: 1px solid #555;
-            border-radius: 8px;
-            background: rgba(0, 0, 0, 0.22);
-        }
-
-        .support-card h3 {
-            margin: 0 0 8px;
-            color: #fff;
-            font-size: 1.3rem;
-        }
-
-        .support-card p {
-            margin: 0 0 8px;
-            color: var(--muted);
-        }
-
-        .support-card .btn {
-            margin-top: 14px;
-        }
-
-        .donate-btn {
-            background: #f6c65b;
-            color: #162d52;
-            box-shadow: 0 3px 0 #ad7a16;
-        }
-
-        .donate-btn:hover {
-            background: #ffda79;
-        }
-
-        .site-footer {
-            grid-column: 1 / -1;
-            text-align: center;
-            color: var(--muted);
-        }
-
-        .site-footer a {
-            color: #ddd;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                padding: 12px;
-                gap: 20px;
-            }
-
-            section {
-                padding: 22px;
-            }
-
-            .support-actions {
-                grid-template-columns: 1fr;
-            }
-        }
-    </style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">Skip to content</a>
 
-<header>
-    <img src="index-header.jpg" alt="DB Companion character sheet for Dragonbane on Android" width="1584" height="672">
-    <div class="header-content">
-        <h1>DB Companion</h1>
-        <p style="font-style: italic; color: #ccc;">Your digital journey into the Misty Vale begins here.</p>
-        <p class="supported-languages" aria-label="Supported languages: Czech, Danish, German, English, Spanish, French, Hungarian, Italian, Norwegian, Polish, Portuguese, Swedish, and Ukrainian">
-            Supported languages:
-            <span>Čeština</span>
-            <span>Dansk</span>
-            <span>Deutsch</span>
-            <span>English</span>
-            <span>Español</span>
-            <span>Français</span>
-            <span>Magyar</span>
-            <span>Italiano</span>
-            <span>Norsk</span>
-            <span>Polski</span>
-            <span>Português</span>
-            <span>Svenska</span>
-            <span>Українська</span>
-        </p>
-    </div>
+<header class="site-header shell">
+    <a class="wordmark" href="./"><img src="assets/dbc.svg" width="30" height="30" alt=""> DB Companion</a>
 </header>
 
-<main class="container" id="main-content">
-    <section>
-        <h2>Master the Adventure (EN)</h2>
-        <p>Elevate your Dragonbane adventures with the ultimate Android digital character sheet. Focus on the story and the dice while we handle conditions, skills, encumbrance, and all the bookkeeping.</p>
-
-        <ul>
-            <li><strong>Swift Hero Creation:</strong> Build your character from scratch in a minute or choose a pre-generated hero (any age, kin, or profession).</li>
-            <li><strong>Character Supplement:</strong> Support for custom kin and professions. Looking for a goblin chef? Yes, you can.</li>
-            <li><strong>Solo Play:</strong> Need custom skills or abilities? The sheet is highly configurable.</li>
-            <li><strong>Vital Tracking:</strong> Real-time management of HP, WP, and Conditions. Update your sheet instantly.</li>
-            <li><strong>Smart Dice Logic:</strong> Automatic Bane and Boon calculations for every skill and weapon. No more scattered information: banes, boons, and abilities are always right before your eyes.</li>
-            <li><strong>Inventory &amp; Load:</strong> Automated encumbrance tracking to keep your journey smooth. Go on — grab more loot.</li>
-            <li><strong>Equipped Items:</strong> Track what you are holding round by round, so you will always have something ready to parry with.</li>
-            <li><strong>Digital Grimoire:</strong> A complete spellbook to manage casting costs and magical powers. See? That spell only requires one free hand.</li>
-            <li><strong>Adventure Anywhere:</strong> Works entirely offline with no registration required. Yes, even dungeon play is fully supported.</li>
-        </ul>
-        <a href="https://play.google.com/store/apps/details?id=io.github.fvasco.dbcompanion" class="play-store-badge" target="_blank" rel="noopener noreferrer">
-            <img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png" alt="Get it on Google Play" width="646" height="250">
-        </a>
-    </section>
-
-    <section>
-        <h2>Bemästra Äventyret (SV)</h2>
-        <p>Förhöj dina äventyr i Drakar och Demoner med det ultimata digitala rollformuläret för Android. Fokusera på berättelsen och tärningarna medan vi sköter tillstånd, färdigheter, belastning och allt pappersarbete.</p>
-
-        <ul>
-            <li><strong>Snabbt rollpersonsskapande:</strong> Skapa din hjälte från grunden på en minut eller välj en färdig hjälte (valfri ålder, släkte eller yrke).</li>
-            <li><strong>Full anpassning:</strong> Stöd för egna släkten och yrken. Vill du spela en svartalf-kock? Det går utmärkt.</li>
-            <li><strong>Flexibelt spel:</strong> Behöver du lägga till unika färdigheter eller förmågor? Rollformuläret är mycket anpassningsbart, även för solospel.</li>
-            <li><strong>Status i realtid:</strong> Smidig hantering av KP, VP och Tillstånd. Uppdatera din status direkt i stridens hetta.</li>
-            <li><strong>Smart tärningslogik:</strong> Automatiska beräkningar av Fördel och Nackdel för varje färdighet och vapen. Ingen mer utspridd information: allt du behöver finns precis framför dig.</li>
-            <li><strong>Inventarie &amp; Belastning:</strong> Automatisk spårning av bärförmåga för en smidigare resa. Varsågod – plocka på dig mer byte.</li>
-            <li><strong>Utrustning:</strong> Håll koll på vad du håller i händerna runda för runda, så att du alltid vet om du har något redo att parera med.</li>
-            <li><strong>Digital Grimoire:</strong> En komplett trollformelsbok för att hantera VP-kostnader och magiska krafter. Kom ihåg – den besvärjelsen kräver en ledig hand!</li>
-            <li><strong>Äventyr överallt:</strong> Fungerar helt offline utan registrering. Ja, även spel i djupa fängelsehålor stöds fullt ut.</li>
-        </ul>
-        <a href="https://play.google.com/store/apps/details?id=io.github.fvasco.dbcompanion" class="play-store-badge" target="_blank" rel="noopener noreferrer">
-            <img src="https://play.google.com/intl/sv_se/badges/static/images/badges/sv_badge_web_generic.png" alt="Hämta på Google Play" width="646" height="250">
-        </a>
-    </section>
-
-    <section class="contact-section" aria-labelledby="support-heading">
-        <h2 id="support-heading">Contact &amp; Support</h2>
-        <p class="support-intro">Have feedback, found a bug, or want to help DB Companion grow? Get in touch or support the continued development of the app.</p>
-        <div class="support-actions">
-            <div class="support-card">
-                <div>
-                    <h3>Contact me</h3>
-                    <p>Suggestions, bug reports, and feature requests are always welcome.</p>
+<main class="shell" id="main-content" tabindex="-1">
+    <section class="hero" aria-labelledby="hero-title">
+        <div>
+            <p class="kicker">A play aid for the Dragonbane tabletop RPG</p>
+            <h1 id="hero-title">Dragonbane character sheet</h1>
+            <p class="lead">Create a hero, track their gear and conditions, and roll skill tests. Draw initiative when a fight breaks out, whether you play solo or with a party.</p>
+            <div class="hero-actions">
+                <div class="platform-action">
+                    <a class="button button-primary" href="https://play.google.com/store/apps/details?id=io.github.fvasco.dbcompanion">Get it on Google Play</a>
+                    <span>Android · Recommended</span>
                 </div>
-                <span id="mail"></span>
-            </div>
-            <div class="support-card">
-                <div>
-                    <h3>Support DB Companion</h3>
-                    <p>If the app improves your adventures, a donation helps keep development moving.</p>
+                <div class="platform-action">
+                    <a class="button button-secondary" href="https://dbcompanion.fsco-v-cloudflare.workers.dev/">Open web app</a>
+                    <span>iPhone, iPad &amp; desktop</span>
                 </div>
-                <a href="https://www.paypal.com/donate/?hosted_button_id=G9TYY7SSC3KPQ" class="btn donate-btn" target="_blank" rel="noopener noreferrer">Donate with PayPal</a>
             </div>
         </div>
-        <script>
-            const domain = "yahoo.it";
-            const user = "fsco_v-github";
-            const mailLink = document.createElement("a");
-            mailLink.className = "btn";
-            mailLink.href = `mailto:${user}@${domain}`;
-            mailLink.textContent = `Email: ${user}@${domain}`;
-            document.getElementById("mail").appendChild(mailLink);
-        </script>
-        <noscript><p class="support-intro">Enable JavaScript to display the contact email address.</p></noscript>
+        <figure class="hero-art">
+            <img src="assets/field-notes.svg" width="640" height="460" alt="">
+        </figure>
     </section>
 
-    <aside class="legal" aria-label="Legal notice">
-        <p>This game is not affiliated with, sponsored, or endorsed by Fria Ligan AB. This Supplement was created under Fria Ligan AB’s Dragonbane Third Party Supplement License.</p>
-        <hr style="border-color: #333;">
-        <p>DoD Kompanion är en oberoende publikation och har ingen koppling till Fria Ligan AB. Den är publicerad under tredjepartslicensen för Drakar och Demoner. Drakar och Demoner och Ereb Altor är registrerade varumärken tillhörande Fria Ligan AB.</p>
-    </aside>
+    <section class="language-panel" id="languages" aria-labelledby="language-title">
+        <div>
+            <h2 id="language-title">14 rulebook language options</h2>
+            <p>Choose the language of your rulebook for game terms and in-app page references.</p>
+        </div>
+        <ul class="language-list" role="list">
+            <li lang="cs">Čeština</li>
+            <li lang="da">Dansk</li>
+            <li lang="de">Deutsch</li>
+            <li lang="en">English</li>
+            <li lang="es">Español</li>
+            <li lang="fr">Français</li>
+            <li lang="hu">Magyar</li>
+            <li lang="it">Italiano</li>
+            <li lang="no">Norsk</li>
+            <li lang="pl">Polski</li>
+            <li lang="pt">Português</li>
+            <li lang="pt-BR">Português (Brasil)</li>
+            <li lang="sv">Svenska</li>
+            <li lang="uk">Українська</li>
+        </ul>
+    </section>
 
-    <footer class="site-footer">
-        <p><a href="privacy.html">Privacy Policy</a> · Built for Dragonbane and Drakar och Demoner players.</p>
-    </footer>
+    <section class="page-section" aria-labelledby="features-title">
+        <p class="kicker">At the table</p>
+        <h2 id="features-title">From the first roll to the last ration</h2>
+        <ul class="feature-grid" role="list">
+            <li>
+                <span class="feature-number" aria-hidden="true">01</span>
+                <h3>Create your hero</h3>
+                <p>Build a character or start with a pregenerated hero. Keep companions, notes, and advancement on the same sheet.</p>
+            </li>
+            <li>
+                <span class="feature-number" aria-hidden="true">02</span>
+                <h3>Roll and recover</h3>
+                <p>Roll skill tests with boons and banes. Track hit points, Willpower Points, and conditions, then handle rests and recovery.</p>
+            </li>
+            <li>
+                <span class="feature-number" aria-hidden="true">03</span>
+                <h3>Pack and pass gear</h3>
+                <p>Track weapons, armor, spells, coins, rations, and encumbrance. Pass equipment to another player in a shared party room or roll for random treasure.</p>
+            </li>
+            <li>
+                <span class="feature-number" aria-hidden="true">04</span>
+                <h3>Draw initiative</h3>
+                <p>Manage turns for your hero, companions, and NPCs on your own, or share initiative in an online party room. Solo initiative works offline.</p>
+            </li>
+        </ul>
+    </section>
+
+    <section class="page-section platform-grid" id="install" aria-labelledby="install-title">
+        <div>
+            <p class="kicker">Choose how to play</p>
+            <h2 id="install-title">Android or web</h2>
+            <p><strong>Android is recommended.</strong> It is faster and adds more features.</p>
+            <p>On desktop, open the web app in your browser. You can also install it from the browser menu if supported. On iPhone or iPad, use it in Safari or add it to your Home Screen.</p>
+            <p>Your character library stays on your device and doesn’t sync between platforms. Use export and import to move your sheets. The web app doesn’t import or export portrait images.</p>
+        </div>
+        <div class="install-card">
+            <h3>Install on iPhone or iPad</h3>
+            <ol class="install-steps">
+                <li><a href="https://dbcompanion.fsco-v-cloudflare.workers.dev/">Open the web app</a> in Safari.</li>
+                <li>Tap <strong>Share</strong>, then <strong>Add to Home Screen</strong>. On iPad, you may need to tap <strong>View More</strong> first.</li>
+                <li>Turn on <strong>Open as Web App</strong> if shown, then tap <strong>Add</strong>.</li>
+            </ol>
+            <p>Apple guides: <a href="https://support.apple.com/guide/iphone/open-as-web-app-iphea86e5236/ios">Install on iPhone</a> · <a href="https://support.apple.com/guide/ipad/open-as-web-app-ipad8f1f7a29/ipados">Install on iPad</a></p>
+        </div>
+    </section>
 </main>
 
+<footer class="site-footer shell">
+    <p><strong>Bring your rulebook.</strong> You’ll need the Dragonbane Core Rulebook or Quickstart to use DB Companion.</p>
+    <p>DB Companion is an unofficial third-party supplement created under Fria Ligan AB’s Dragonbane Third Party Supplement License. It is not affiliated with, sponsored by, or endorsed by Fria Ligan AB.</p>
+    <ul class="footer-links" role="list">
+        <li><a href="privacy.html">Privacy Policy</a></li>
+        <li><a href="mailto:fsco_v-github@yahoo.it">Contact</a></li>
+        <li><a href="https://www.paypal.com/donate/?hosted_button_id=G9TYY7SSC3KPQ">Donate with PayPal</a></li>
+    </ul>
+</footer>
 </body>
 </html>
